@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Falling Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+/* Main Section */
+.container {
+    margin-top: 100px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px;
+}
+
+.yes {
+    background: #ff4b5c;
+    color: white;
+}
+
+.no {
+    background: grey;
+    color: white;
+}
+
+/* Envelope Section */
+.envelope-wrapper {
+    display: none;
+    margin-top: 60px;
+}
+
+.envelope {
+    width: 220px;
+    height: 150px;
+    background: #ff4b5c;
+    position: relative;
+    margin: auto;
+    border-radius: 10px;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 75px solid #ff6b81;
+}
+
+/* Letter Button */
+.letter-btn {
+    margin-top: 20px;
+    background: white;
+    color: #ff4b5c;
+    font-weight: bold;
+}
+
+/* Letter */
+.letter {
+    display: none;
+    background: white;
+    padding: 20px;
+    width: 300px;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Music Card */
+.music-card {
+    display: none;
+    background: white;
+    width: 330px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Photo Cards */
+.photo-card {
+    display: none;
+    background: white;
+    width: 330px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.photo-card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.photo-caption {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>Will You Be My Valentine? 💖</h1>
+    <button class="yes" onclick="showEnvelope()">Yes 💘</button>
+    <button class="no">No 😢</button>
+</div>
+
+<div class="envelope-wrapper" id="envelopeSection">
+
+    <div class="envelope"></div>
+
+    <button class="letter-btn" onclick="openLetter()">
+        💌 Letter To You
+    </button>
+
+    <div class="letter" id="letter">
+        <p>
+        Hi dear,<br><br>
+        Thank you for coming into my life. I will be with you forever da chloo🤗
+        We created a lots of memories together and I wish to continue it.
+        Love you lotzzz purushh🖤
+        </p>
+
+        <button onclick="showMemories()">Explore Our Memories 🎵</button>
+    </div>
+
+</div>
+
+<div class="music-card" id="musicCard">
+    <h3>🎵 Our Song</h3>
+
+    <iframe 
+    style="border-radius:12px" 
+    src="https://open.spotify.com/embed/track/0UNQKpB23MBL2D2cjyIlE8?utm_source=generator" 
+    width="100%" 
+    height="352" 
+    frameBorder="0" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+    loading="lazy">
+    </iframe>
+</div>
+
+<div class="photo-card" id="photoCard">
+    <h3>📸 Our First Pic Together</h3>
+    <img src="https://i.postimg.cc/5ybvLF3n/IMG-20260214-103937-992.jpg" alt="Our First Pic">
+    <p class="photo-caption">
+        Our first meet and the first touch feels like heaven😌✨
+    </p>
+</div>
+
+<div class="photo-card" id="ringCard">
+    <h3>💍 Oru First Ring</h3>
+    <img src="https://i.postimg.cc/ZKYsh9Sj/IMG-20260214-110316-463.jpg" alt="Our First Ring">
+</div>
+
+<script>
+function showEnvelope() {
+    document.getElementById("main").style.display = "none";
+    document.getElementById("envelopeSection").style.display = "block";
+    createHearts();
+}
+
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+}
+
+function showMemories() {
+    document.getElementById("musicCard").style.display = "block";
+    document.getElementById("photoCard").style.display = "block";
+    document.getElementById("ringCard").style.display = "block";
+}
+
+/* Falling Hearts */
+function createHearts() {
+    setInterval(function() {
+        var heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
