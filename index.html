@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -25,9 +24,9 @@ body {
     to { transform: translateY(100vh); }
 }
 
-/* Main Section */
 .container {
     margin-top: 100px;
+    position: relative;
 }
 
 button {
@@ -47,6 +46,7 @@ button {
 .no {
     background: grey;
     color: white;
+    position: absolute;
 }
 
 /* Envelope Section */
@@ -73,7 +73,6 @@ button {
     border-bottom: 75px solid #ff6b81;
 }
 
-/* Letter Button */
 .letter-btn {
     margin-top: 20px;
     background: white;
@@ -81,7 +80,6 @@ button {
     font-weight: bold;
 }
 
-/* Letter */
 .letter {
     display: none;
     background: white;
@@ -92,19 +90,7 @@ button {
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
-/* Music Card */
-.music-card {
-    display: none;
-    background: white;
-    width: 330px;
-    margin: 20px auto;
-    padding: 15px;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-
-/* Photo Cards */
-.photo-card {
+.music-card, .photo-card {
     display: none;
     background: white;
     width: 330px;
@@ -132,7 +118,7 @@ button {
 <div class="container" id="main">
     <h1>Will You Be My Valentine? 💖</h1>
     <button class="yes" onclick="showEnvelope()">Yes 💘</button>
-    <button class="no">No 😢</button>
+    <button class="no" id="noBtn">No 😢</button>
 </div>
 
 <div class="envelope-wrapper" id="envelopeSection">
@@ -151,28 +137,27 @@ button {
         Love you lotzzz purushh🖤
         </p>
 
-        <button onclick="showMemories()">Explore Our Memories 🎵</button>
+        <button onclick="showMemories()">Explore Our Memories 💝</button>
     </div>
 
 </div>
 
 <div class="music-card" id="musicCard">
     <h3>🎵 Our Song</h3>
-
     <iframe 
     style="border-radius:12px" 
     src="https://open.spotify.com/embed/track/0UNQKpB23MBL2D2cjyIlE8?utm_source=generator" 
     width="100%" 
-    height="352" 
-    frameBorder="0" 
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+    height="352"
+    frameBorder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
     loading="lazy">
     </iframe>
 </div>
 
 <div class="photo-card" id="photoCard">
     <h3>📸 Our First Pic Together</h3>
-    <img src="https://i.postimg.cc/5ybvLF3n/IMG-20260214-103937-992.jpg" alt="Our First Pic">
+    <img src="https://i.postimg.cc/5ybvLF3n/IMG-20260214-103937-992.jpg">
     <p class="photo-caption">
         Our first meet and the first touch feels like heaven😌✨
     </p>
@@ -180,10 +165,21 @@ button {
 
 <div class="photo-card" id="ringCard">
     <h3>💍 Oru First Ring</h3>
-    <img src="https://i.postimg.cc/ZKYsh9Sj/IMG-20260214-110316-463.jpg" alt="Our First Ring">
+    <img src="https://i.postimg.cc/ZKYsh9Sj/IMG-20260214-110316-463.jpg">
+</div>
+
+<!-- 2023-2026 CARD -->
+<div class="photo-card" id="yearCard">
+    <h3>From 2023-2026</h3>
+    <img src="https://i.postimg.cc/hvMKrgfK/Mix-Collage-14-Feb-2026-05-17-PM-8531.jpg">
+    <p class="photo-caption">
+        It had been 3 years with you my love💟  
+        Every second in my life with you is precious 💫
+    </p>
 </div>
 
 <script>
+
 function showEnvelope() {
     document.getElementById("main").style.display = "none";
     document.getElementById("envelopeSection").style.display = "block";
@@ -198,7 +194,18 @@ function showMemories() {
     document.getElementById("musicCard").style.display = "block";
     document.getElementById("photoCard").style.display = "block";
     document.getElementById("ringCard").style.display = "block";
+    document.getElementById("yearCard").style.display = "block";
 }
+
+/* No Button Run Away 😈 */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
 
 /* Falling Hearts */
 function createHearts() {
